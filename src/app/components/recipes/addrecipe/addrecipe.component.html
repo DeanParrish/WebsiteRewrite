@@ -44,15 +44,17 @@
     <div class="form-group">
       Ingredients:
       <mat-list>
-        <mat-list-item *ngFor="let ing of ingredients; let i = index">
-          <textarea
-            name="ingredient_{{ i }}"
-            [(ngModel)]="ing.ingredientName"
-            matInput
-            placeholder="Ingredient"
-            [ngModelOptions]="{ standalone: true }"
-          ></textarea>
-        </mat-list-item>
+        @for (ing of ingredients; track ing; let i = $index) {
+          <mat-list-item>
+            <textarea
+              name="ingredient_{{ i }}"
+              [(ngModel)]="ing.ingredientName"
+              matInput
+              placeholder="Ingredient"
+              [ngModelOptions]="{ standalone: true }"
+            ></textarea>
+          </mat-list-item>
+        }
       </mat-list>
       <button mat-raised-button type="button" (click)="addIngredient()">
         Add Ingredient
@@ -62,15 +64,17 @@
     <div class="form-group">
       Steps:
       <mat-list>
-        <mat-list-item *ngFor="let step of steps">
-          <textarea
-            name="step_{{ i }}"
-            [(ngModel)]="step.stepInfo"
-            matInput
-            placeholder="Step"
-            [ngModelOptions]="{ standalone: true }"
-          ></textarea>
-        </mat-list-item>
+        @for (step of steps; track step) {
+          <mat-list-item>
+            <textarea
+              name="step_{{ i }}"
+              [(ngModel)]="step.stepInfo"
+              matInput
+              placeholder="Step"
+              [ngModelOptions]="{ standalone: true }"
+            ></textarea>
+          </mat-list-item>
+        }
       </mat-list>
       <button mat-raised-button type="button" (click)="addStep()">
         Add Step

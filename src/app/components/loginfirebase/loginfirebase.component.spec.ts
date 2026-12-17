@@ -1,14 +1,17 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginfirebaseComponent } from './loginfirebase.component';
+import { testImports, testProviders } from '../../../testing/test-setup';
 
 describe('LoginfirebaseComponent', () => {
   let component: LoginfirebaseComponent;
   let fixture: ComponentFixture<LoginfirebaseComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ LoginfirebaseComponent ]
+      declarations: [ LoginfirebaseComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

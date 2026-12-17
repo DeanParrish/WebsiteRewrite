@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { InterativethumbnailComponent } from './interativethumbnail.component';
+import { testImports, testProviders } from '../../../testing/test-setup';
 
 describe('InterativethumbnailComponent', () => {
   let component: InterativethumbnailComponent;
@@ -8,7 +9,9 @@ describe('InterativethumbnailComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ InterativethumbnailComponent ]
+      declarations: [ InterativethumbnailComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

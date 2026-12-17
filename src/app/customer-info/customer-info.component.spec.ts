@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CustomerInfoComponent } from './customer-info.component';
+import { testImports, testProviders } from '../../testing/test-setup';
 
 describe('CustomerInfoComponent', () => {
   let component: CustomerInfoComponent;
@@ -8,7 +9,9 @@ describe('CustomerInfoComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CustomerInfoComponent ]
+      declarations: [ CustomerInfoComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

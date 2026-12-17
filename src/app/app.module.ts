@@ -95,62 +95,52 @@ export const appRoutes: Routes = [
 ];
 
 @NgModule({
-  declarations: [
-    AppComponent,
-		CustomerInfoComponent,
-		CustomerInfoAddComponent,
-		CustomerInfoDetailsComponent,
-		TestComponentComponent,
-		HomeComponent,
-		ProjectsComponent,
-		DaycounterComponent,
-		CurrencyComponent,
-		ContactComponent,
-		RecipesComponent,
-		NavbarComponent,
-		InterativethumbnailComponent,
-		RecipepopupComponent,
-		AddrecipeComponent,
-		EditrecipepopupComponent,
-		LoginComponent,
-		RegisterComponent,
-		LoginlinkComponent,
-		LogoutlinkComponent,
-		RegisterfirebaseComponent,
-		LoginfirebaseComponent,
-  ],
-  imports: [
-		provideFirebaseApp(() => initializeApp(env.firebase)),
-		provideAuth(() => getAuth()),
-		BrowserModule,
-		BrowserAnimationsModule,
-		SharedModule,
-    RouterModule.forRoot(appRoutes,
-      { useHash: false, relativeLinkResolution: 'legacy' }
-	),
-	// AuthModule.forRoot({
-	// 	...env
-	// })
-
-	],
-	entryComponents: [
-		CustomerInfoComponent,
-		CustomerInfoAddComponent,
-		CustomerInfoDetailsComponent,
-		RecipepopupComponent,
-		EditrecipepopupComponent
-	],
-  providers: [
-		CustomerDataService,
-		NavbarComponent,
-		UserService,
-		AuthService,
-		{
-			provide: HTTP_INTERCEPTORS,
-			useClass: AuthInterceptor,
-			multi: true
-		   }
-	],
-  bootstrap: [AppComponent]
+    declarations: [
+        AppComponent,
+        CustomerInfoComponent,
+        CustomerInfoAddComponent,
+        CustomerInfoDetailsComponent,
+        TestComponentComponent,
+        HomeComponent,
+        ProjectsComponent,
+        DaycounterComponent,
+        CurrencyComponent,
+        ContactComponent,
+        RecipesComponent,
+        NavbarComponent,
+        InterativethumbnailComponent,
+        RecipepopupComponent,
+        AddrecipeComponent,
+        EditrecipepopupComponent,
+        LoginComponent,
+        RegisterComponent,
+        LoginlinkComponent,
+        LogoutlinkComponent,
+        RegisterfirebaseComponent,
+        LoginfirebaseComponent,
+    ],
+    imports: [
+        BrowserModule,
+        BrowserAnimationsModule,
+        SharedModule,
+        RouterModule.forRoot(appRoutes, { useHash: false }),
+        // AuthModule.forRoot({
+        // 	...env
+        // })
+    ],
+    providers: [
+        provideFirebaseApp(() => initializeApp(env.firebase)),
+        provideAuth(() => getAuth()),
+        CustomerDataService,
+        NavbarComponent,
+        UserService,
+        AuthService,
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: AuthInterceptor,
+            multi: true
+        }
+    ],
+    bootstrap: [AppComponent]
 })
 export class AppModule {}

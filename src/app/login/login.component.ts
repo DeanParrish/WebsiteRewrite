@@ -1,6 +1,10 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import {
+  UntypedFormBuilder,
+  UntypedFormGroup,
+  Validators,
+} from "@angular/forms";
 //import { ToastrService } from 'ngx-toastr';
 
 import { AuthService } from "../services/authservice.service";
@@ -8,20 +12,21 @@ import { AuthService } from "../services/authservice.service";
 @Component({
   selector: "app-login",
   templateUrl: "./login.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class LoginComponent implements OnInit {
-  loginForm: FormGroup;
+  loginForm: UntypedFormGroup;
   loading = false;
   submitted = false;
   returnUrl: string;
 
   constructor(
-    private formBuilder: FormBuilder,
+    private formBuilder: UntypedFormBuilder,
     private route: ActivatedRoute,
     private router: Router,
-    private auth: AuthService
-  ) 
-  {}
+    private auth: AuthService,
+  ) {}
 
   ngOnInit() {
     this.loginForm = this.formBuilder.group({
@@ -43,14 +48,17 @@ export class LoginComponent implements OnInit {
 
     this.loading = true;
     this.auth
-      .doEmailLogin({email: this.fval.email.value, pass: this.fval.password.value})
+      .doEmailLogin({
+        email: this.fval.email.value,
+        pass: this.fval.password.value,
+      })
       .then(
         (data) => {
           this.router.navigate(["/"]);
         },
         (error) => {
           this.loading = false;
-        }
+        },
       );
   }
 }

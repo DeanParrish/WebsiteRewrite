@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { CurrencyComponent } from './currency.component';
+import { testImports, testProviders } from '../../../../testing/test-setup';
 
 describe('CurrencyComponent', () => {
   let component: CurrencyComponent;
@@ -8,7 +9,9 @@ describe('CurrencyComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ CurrencyComponent ]
+      declarations: [ CurrencyComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

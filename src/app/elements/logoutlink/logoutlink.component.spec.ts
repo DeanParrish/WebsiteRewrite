@@ -1,14 +1,17 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LogoutlinkComponent } from './logoutlink.component';
+import { testImports, testProviders } from '../../../testing/test-setup';
 
 describe('LogoutlinkComponent', () => {
   let component: LogoutlinkComponent;
   let fixture: ComponentFixture<LogoutlinkComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ LogoutlinkComponent ]
+      declarations: [ LogoutlinkComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { NavbarComponent } from './navbar.component';
+import { LoginlinkComponent } from '../loginlink/loginlink.component';
+import { LogoutlinkComponent } from '../logoutlink/logoutlink.component';
+import { testImports, testProviders } from '../../../testing/test-setup';
 
 describe('NavbarComponent', () => {
   let component: NavbarComponent;
@@ -8,7 +11,9 @@ describe('NavbarComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ NavbarComponent ]
+      declarations: [ NavbarComponent, LoginlinkComponent, LogoutlinkComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

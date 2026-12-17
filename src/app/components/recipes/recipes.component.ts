@@ -1,4 +1,10 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  OnInit,
+  ViewChild,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { MatTableDataSource } from "@angular/material/table";
 import { MatPaginator } from "@angular/material/paginator";
 import { MatDialog } from "@angular/material/dialog";
@@ -13,6 +19,8 @@ import { AuthService } from "../../services/authservice.service";
   selector: "app-recipes",
   templateUrl: "./recipes.component.html",
   styleUrls: ["./recipes.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class RecipesComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ["name", "category", "actions"];
@@ -25,21 +33,20 @@ export class RecipesComponent implements OnInit, AfterViewInit {
   constructor(
     public recipeService: RecipeDataService,
     public dialog: MatDialog,
-    public auth: AuthService
+    public auth: AuthService,
   ) {
     this.auth.loggedIn$.subscribe((res) => {
-      if (res) 
-      this.auth.getCurrentUserInfo().subscribe(
-        (user) => {
-          if(user){
-            this.uid = user.uid;
-          }
-          
-        },
-        (err) => {
-          console.log(err);
-        }
-      );
+      if (res)
+        this.auth.getCurrentUserInfo().subscribe(
+          (user) => {
+            if (user) {
+              this.uid = user.uid;
+            }
+          },
+          (err) => {
+            console.log(err);
+          },
+        );
     });
   }
 
@@ -100,7 +107,7 @@ export class RecipesComponent implements OnInit, AfterViewInit {
     if (e.checked == true) {
       this.recipeDisplayData.filterPredicate = (
         data: Recipe,
-        filter: string
+        filter: string,
       ) => {
         return data.userID == filter;
       };

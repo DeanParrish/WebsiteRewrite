@@ -1,4 +1,4 @@
-@import "src/app/styles/_breakpoint.scss";
+@use "src/app/styles/breakpoint" as *;
 $small: 900px;
 
 // .app-recipes{
@@ -46,7 +46,7 @@ table{
         max-width: 100%;
     }
 }
-.mat-form-field{
+.mat-mdc-form-field{
     width:100% !important;
  }
 

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { EditrecipepopupComponent } from './editrecipepopup.component';
+import { testImports, testProviders } from '../../../../testing/test-setup';
 
 describe('EditrecipepopupComponent', () => {
   let component: EditrecipepopupComponent;
@@ -8,7 +9,9 @@ describe('EditrecipepopupComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ EditrecipepopupComponent ]
+      declarations: [ EditrecipepopupComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));
