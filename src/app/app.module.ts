@@ -125,7 +125,7 @@ export const appRoutes: Routes = [
         BrowserModule,
         BrowserAnimationsModule,
         SharedModule,
-        RouterModule.forRoot(appRoutes, { useHash: false, relativeLinkResolution: 'legacy' }),
+        RouterModule.forRoot(appRoutes, { useHash: false }),
         // AuthModule.forRoot({
         // 	...env
         // })
