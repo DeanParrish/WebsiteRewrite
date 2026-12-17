@@ -1,24 +1,44 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="#">Dean Parrish</a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <!-- <button (click)="auth.loginWithRedirect()">Log in</button> -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto">
-        <li class="nav-item">
-          <a class="nav-link login" *ngIf="!(this.auth.loggedIn$ | async)"><app-loginlink ></app-loginlink></a>
-          <a class="nav-link logout" *ngIf="this.auth.loggedIn$ | async" (click)="logout()"><app-logoutlink ></app-logoutlink></a>
-        </li>
-        <li class="nav-item" [ngClass]="{'active':this.activeNode === 'Home'}">         
-          <a class="nav-link" href="/home">Home </a>
-        </li>
-        <li class="nav-item"  [ngClass]="{'active':this.activeNode === 'Projects'}">
-          <a class="nav-link" href="/projects">Projects</a>
-        </li>
-        <li class="nav-item"  [ngClass]="{'active':this.activeNode === 'Contact'}">
-          <a class="nav-link" href="/contact">Contact</a>
-        </li>
-      </ul>
-    </div>
-  </nav>  
+  <a class="navbar-brand" href="#">Dean Parrish</a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#navbarSupportedContent"
+    aria-controls="navbarSupportedContent"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <!-- <button (click)="auth.loginWithRedirect()">Log in</button> -->
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        @if (!(this.auth.loggedIn$ | async)) {
+          <a class="nav-link login"><app-loginlink></app-loginlink></a>
+        }
+        @if (this.auth.loggedIn$ | async) {
+          <a class="nav-link logout" (click)="logout()"
+            ><app-logoutlink></app-logoutlink
+          ></a>
+        }
+      </li>
+      <li class="nav-item" [ngClass]="{ active: this.activeNode === 'Home' }">
+        <a class="nav-link" href="/home">Home </a>
+      </li>
+      <li
+        class="nav-item"
+        [ngClass]="{ active: this.activeNode === 'Projects' }"
+      >
+        <a class="nav-link" href="/projects">Projects</a>
+      </li>
+      <li
+        class="nav-item"
+        [ngClass]="{ active: this.activeNode === 'Contact' }"
+      >
+        <a class="nav-link" href="/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+</nav>

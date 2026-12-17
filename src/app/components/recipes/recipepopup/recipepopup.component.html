@@ -1,29 +1,37 @@
 <mat-dialog-content>
-  <h1 mat-dialog-title>{{this.data.name}}</h1>
+  <h1 mat-dialog-title>{{ this.data.name }}</h1>
   <div mat-dialog-content>
-    <i>{{this.data.category}}</i><br/><br/>
+    <i>{{ this.data.category }}</i
+    ><br /><br />
 
-    <div *ngIf="this.data.isPrivate == true">
-      This recipe is only shown to you
-      <br/>
-    </div>
+    @if (this.data.isPrivate == true) {
+      <div>
+        This recipe is only shown to you
+        <br />
+      </div>
+    }
 
-    <div *ngIf="this.data.description">
-      {{this.data.description}}
-      <br/>
-    </div>
-    
+    @if (this.data.description) {
+      <div>
+        {{ this.data.description }}
+        <br />
+      </div>
+    }
+
     <b>Ingredients:</b>
     <ul>
-      <li *ngFor="let ingredient of this.data.ingredients">{{ingredient.ingredientName}}</li>
+      @for (ingredient of this.data.ingredients; track ingredient) {
+        <li>{{ ingredient.ingredientName }}</li>
+      }
     </ul>
 
     <b>Steps:</b>
     <ul>
-      <li *ngFor="let step of this.data.steps">{{step.stepInfo}}</li>
+      @for (step of this.data.steps; track step) {
+        <li>{{ step.stepInfo }}</li>
+      }
     </ul>
 
-    Link Source: {{this.data.link}}
+    Link Source: {{ this.data.link }}
   </div>
 </mat-dialog-content>
-

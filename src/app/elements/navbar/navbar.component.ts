@@ -1,6 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { Observable } from 'rxjs';
-import { AuthService } from 'src/app/services/authservice.service';
+import { AuthService } from '../../services/authservice.service';
 
 @Component({
     selector: 'app-navbar',

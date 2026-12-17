@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit, DOCUMENT } from '@angular/core';
 
-import { AuthService } from 'src/app/services/authservice.service';
+import { AuthService } from '../../services/authservice.service';
 
 @Component({
     selector: 'app-logoutlink',
