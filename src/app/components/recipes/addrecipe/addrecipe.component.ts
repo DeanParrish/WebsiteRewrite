@@ -1,70 +1,76 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
-import {RecipeDataService} from '../../../services/recipe-data.service';
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
+import { Router } from "@angular/router";
+import {
+  UntypedFormGroup,
+  UntypedFormControl,
+  Validators,
+} from "@angular/forms";
+import { RecipeDataService } from "../../../services/recipe-data.service";
 
-import { AuthService } from '../../../services/authservice.service'
+import { AuthService } from "../../../services/authservice.service";
 
 @Component({
-    selector: 'app-addrecipe',
-    templateUrl: './addrecipe.component.html',
-    styleUrls: ['./addrecipe.component.scss'],
-    standalone: false
+  selector: "app-addrecipe",
+  templateUrl: "./addrecipe.component.html",
+  styleUrls: ["./addrecipe.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class AddrecipeComponent implements OnInit {
-
   name: string;
   category: string;
   recipeForm: UntypedFormGroup;
-  ingredients: any = [{
-    ingredientNumber: 0,
-    ingredientName: ''
-  }];
-  steps: any = [{
-    stepNumber: 0,
-    stepInfo: ''
-  }];
+  ingredients: any = [
+    {
+      ingredientNumber: 0,
+      ingredientName: "",
+    },
+  ];
+  steps: any = [
+    {
+      stepNumber: 0,
+      stepInfo: "",
+    },
+  ];
   userID: string;
 
-  constructor(private recipeService: RecipeDataService, private auth: AuthService, private router: Router) { 
-
-  }
+  constructor(
+    private recipeService: RecipeDataService,
+    private auth: AuthService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
-    this.userID = this.auth.getCurrentUID()
+    this.userID = this.auth.getCurrentUID();
     this.recipeForm = new UntypedFormGroup({
-      name: new UntypedFormControl(this.name, [
-        Validators.required
-      ]),
-      category: new UntypedFormControl(this.category, [
-        Validators.required
-      ]),
+      name: new UntypedFormControl(this.name, [Validators.required]),
+      category: new UntypedFormControl(this.category, [Validators.required]),
       link: new UntypedFormControl(),
       isPrivate: new UntypedFormControl(),
-      description: new UntypedFormControl()
+      description: new UntypedFormControl(),
     });
   }
 
-  addIngredient(){
+  addIngredient() {
     this.ingredients.push({
       ingredientNumber: this.ingredients.length,
-      ingredientName: ''
+      ingredientName: "",
     });
   }
-  addStep(){
+  addStep() {
     this.steps.push({
       stepNumber: this.steps.length,
-      stepInfo: ''
+      stepInfo: "",
     });
   }
-  
+
   // TODO: Fix bug when adding ingredients/steps
-  onSubmit(values){
-    if(this.recipeForm.valid){
+  onSubmit(values) {
+    if (this.recipeForm.valid) {
       var validatedSteps = [];
       //remove steps that have no content
-      for(var i in this.steps){
-        if(this.steps[i].stepInfo.trim() !=  ""){
+      for (var i in this.steps) {
+        if (this.steps[i].stepInfo.trim() != "") {
           this.steps[i].stepNumber = validatedSteps.length;
           validatedSteps.push(this.steps[i]);
         }
@@ -72,8 +78,8 @@ export class AddrecipeComponent implements OnInit {
 
       var validatedIngredients = [];
       //remove steps that have no content
-      for(var i in this.ingredients){
-        if(this.ingredients[i].ingredientName.trim() !=  ""){
+      for (var i in this.ingredients) {
+        if (this.ingredients[i].ingredientName.trim() != "") {
           this.ingredients[i].ingredientNumber = validatedIngredients.length;
           validatedIngredients.push(this.ingredients[i]);
         }
@@ -89,15 +95,14 @@ export class AddrecipeComponent implements OnInit {
 
       if (values.isPrivate === true) {
         data.isPrivate = true;
-      }else{
+      } else {
         data.isPrivate = false;
-      }  
+      }
 
-      this.recipeService.insertRecipe(data)
-      .subscribe(res => {
+      this.recipeService.insertRecipe(data).subscribe((res) => {
         this.recipeForm.reset();
         this.router.navigateByUrl("/recipes");
-      })
+      });
     }
   }
 }

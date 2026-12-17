@@ -1,28 +1,100 @@
-import { Component, OnInit, EventEmitter, Output, Inject} from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { Validators, UntypedFormGroup, UntypedFormControl} from '@angular/forms';
-import { CustomerDataService } from '../../services/customer-data.service';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import {
+  Component,
+  OnInit,
+  EventEmitter,
+  Output,
+  Inject,
+  ChangeDetectionStrategy,
+} from "@angular/core";
+import { Router, ActivatedRoute } from "@angular/router";
+import {
+  Validators,
+  UntypedFormGroup,
+  UntypedFormControl,
+} from "@angular/forms";
+import { CustomerDataService } from "../../services/customer-data.service";
+import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 
 @Component({
-    selector: 'app-customer-info-add',
-    templateUrl: './customer-info-add-modal.component.html',
-    exportAs: 'newQuestionModal',
-    styleUrls: ['../../styles/modals.scss'],
-    standalone: false
+  selector: "app-customer-info-add",
+  templateUrl: "./customer-info-add-modal.component.html",
+  exportAs: "newQuestionModal",
+  styleUrls: ["../../styles/modals.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export class CustomerInfoAddComponent implements OnInit {
-
   personForm: UntypedFormGroup;
 
-  statesArray = ['Alabama','Alaska','American Samoa','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Federated States of Micronesia','Florida','Georgia','Guam','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Marshall Islands','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Northern Mariana Islands','Ohio','Oklahoma','Oregon','Palau','Pennsylvania','Puerto Rico','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virgin Island','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+  statesArray = [
+    "Alabama",
+    "Alaska",
+    "American Samoa",
+    "Arizona",
+    "Arkansas",
+    "California",
+    "Colorado",
+    "Connecticut",
+    "Delaware",
+    "District of Columbia",
+    "Federated States of Micronesia",
+    "Florida",
+    "Georgia",
+    "Guam",
+    "Hawaii",
+    "Idaho",
+    "Illinois",
+    "Indiana",
+    "Iowa",
+    "Kansas",
+    "Kentucky",
+    "Louisiana",
+    "Maine",
+    "Marshall Islands",
+    "Maryland",
+    "Massachusetts",
+    "Michigan",
+    "Minnesota",
+    "Mississippi",
+    "Missouri",
+    "Montana",
+    "Nebraska",
+    "Nevada",
+    "New Hampshire",
+    "New Jersey",
+    "New Mexico",
+    "New York",
+    "North Carolina",
+    "North Dakota",
+    "Northern Mariana Islands",
+    "Ohio",
+    "Oklahoma",
+    "Oregon",
+    "Palau",
+    "Pennsylvania",
+    "Puerto Rico",
+    "Rhode Island",
+    "South Carolina",
+    "South Dakota",
+    "Tennessee",
+    "Texas",
+    "Utah",
+    "Vermont",
+    "Virgin Island",
+    "Virginia",
+    "Washington",
+    "West Virginia",
+    "Wisconsin",
+    "Wyoming",
+  ];
 
-
-  constructor(private router: Router,
+  constructor(
+    private router: Router,
     private route: ActivatedRoute,
     public customerService: CustomerDataService,
     public thisDialogRef: MatDialogRef<CustomerInfoAddComponent>,
-    @Inject(MAT_DIALOG_DATA) public modalData: any,) { }
+    @Inject(MAT_DIALOG_DATA) public modalData: any,
+  ) {}
 
   ngOnInit() {
     this.personForm = new UntypedFormGroup({
@@ -35,15 +107,15 @@ export class CustomerInfoAddComponent implements OnInit {
       city: new UntypedFormControl(),
       state: new UntypedFormControl(),
       zip: new UntypedFormControl(),
-      comments: new UntypedFormControl()
-      })
+      comments: new UntypedFormControl(),
+    });
   }
 
   onCloseCancel() {
     this.thisDialogRef.close();
   }
 
-  onSubmit(values){
+  onSubmit(values) {
     let data: any = {};
     data.firstName = values.firstName;
     data.lastName = values.lastName;
@@ -56,11 +128,9 @@ export class CustomerInfoAddComponent implements OnInit {
     data.zip = values.zip;
     data.comments = values.comments;
     // //create new customer
-    this.customerService.insertCustomer(data)
-    .subscribe(res=> {
-      this.thisDialogRef.close(res)
-    this.personForm.reset();
+    this.customerService.insertCustomer(data).subscribe((res) => {
+      this.thisDialogRef.close(res);
+      this.personForm.reset();
     });
   }
-
 }
