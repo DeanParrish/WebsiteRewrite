@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { AddrecipeComponent } from './addrecipe.component';
+import { testImports, testProviders } from '../../../../testing/test-setup';
 
 describe('AddrecipeComponent', () => {
   let component: AddrecipeComponent;
@@ -8,7 +9,9 @@ describe('AddrecipeComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ AddrecipeComponent ]
+      declarations: [ AddrecipeComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

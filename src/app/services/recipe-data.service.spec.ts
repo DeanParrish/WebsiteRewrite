@@ -1,11 +1,12 @@
 import { TestBed, inject } from '@angular/core/testing';
 
 import { RecipeDataService } from './recipe-data.service';
+import { testProviders } from '../../testing/test-setup';
 
 describe('RecipeDataService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [RecipeDataService]
+      providers: [RecipeDataService, ...testProviders]
     });
   });
 

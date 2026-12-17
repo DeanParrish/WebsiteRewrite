@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 
 import { DaycounterComponent } from './daycounter.component';
+import { testImports, testProviders } from '../../../../testing/test-setup';
 
 describe('DaycounterComponent', () => {
   let component: DaycounterComponent;
@@ -8,7 +9,9 @@ describe('DaycounterComponent', () => {
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
-      declarations: [ DaycounterComponent ]
+      declarations: [ DaycounterComponent ],
+      imports: testImports,
+      providers: testProviders
     })
     .compileComponents();
   }));

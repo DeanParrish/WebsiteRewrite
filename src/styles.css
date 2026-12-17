@@ -12,3 +12,8 @@
   border: 1px black solid;
   box-shadow: grey 1px 1px;
 }
+
+/* Bootstrap 5 removed .form-group; keep its spacing for existing forms */
+.form-group {
+  margin-bottom: 1rem;
+}

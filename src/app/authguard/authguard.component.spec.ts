@@ -1,25 +1,14 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
-import { AuthguardComponent } from './authguard.component';
+import { AuthGuard } from './authguard.component';
+import { testProviders } from '../../testing/test-setup';
 
-describe('AuthguardComponent', () => {
-  let component: AuthguardComponent;
-  let fixture: ComponentFixture<AuthguardComponent>;
-
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ AuthguardComponent ]
-    })
-    .compileComponents();
-  }));
-
+describe('AuthGuard', () => {
   beforeEach(() => {
-    fixture = TestBed.createComponent(AuthguardComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    TestBed.configureTestingModule({ providers: testProviders });
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should be created', () => {
+    expect(TestBed.inject(AuthGuard)).toBeTruthy();
   });
 });

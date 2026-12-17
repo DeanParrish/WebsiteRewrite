@@ -3,8 +3,8 @@
   <button
     class="navbar-toggler"
     type="button"
-    data-toggle="collapse"
-    data-target="#navbarSupportedContent"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarSupportedContent"
     aria-controls="navbarSupportedContent"
     aria-expanded="false"
     aria-label="Toggle navigation"
@@ -13,7 +13,7 @@
   </button>
   <!-- <button (click)="auth.loginWithRedirect()">Log in</button> -->
   <div class="collapse navbar-collapse" id="navbarSupportedContent">
-    <ul class="navbar-nav ml-auto">
+    <ul class="navbar-nav ms-auto">
       <li class="nav-item">
         @if (!(this.auth.loggedIn$ | async)) {
           <a class="nav-link login"><app-loginlink></app-loginlink></a>

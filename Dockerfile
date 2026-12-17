@@ -1,8 +1,8 @@
 # Stage 0: compile angular frontend
-FROM node:14-alpine as build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY . .
-RUN yarn
+RUN yarn install --frozen-lockfile
 RUN yarn run buildprod
 
 
