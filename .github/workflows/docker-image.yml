@@ -15,16 +15,13 @@ jobs:
     steps:
     
     - name: Checkout
-      uses: actions/checkout@v2
+      uses: actions/checkout@v5
         
-    - name: create-json
-      id: create-json
-      uses: jsdaniell/create-json@1.1.2
-      with:
-        name: "auth_config.json"
-        json: ${{ secrets.AUTHCONFIG }}
-        dir: '/src'
-        
+    - name: Create Auth Config
+      env:
+        AUTHCONFIG: ${{ secrets.AUTHCONFIG }}
+      run: printf '%s' "$AUTHCONFIG" > src/auth_config.json
+
     - name: GitConfigure
       run: git config --global url."git@github.com:".insteadOf git://github.com/
         
