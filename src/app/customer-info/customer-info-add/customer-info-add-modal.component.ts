@@ -5,10 +5,11 @@ import { CustomerDataService } from '../../services/customer-data.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
-  selector: 'app-customer-info-add',
-  templateUrl: './customer-info-add-modal.component.html',
-  exportAs: 'newQuestionModal',
-  styleUrls: ['../../styles/modals.scss']
+    selector: 'app-customer-info-add',
+    templateUrl: './customer-info-add-modal.component.html',
+    exportAs: 'newQuestionModal',
+    styleUrls: ['../../styles/modals.scss'],
+    standalone: false
 })
 export class CustomerInfoAddComponent implements OnInit {
 

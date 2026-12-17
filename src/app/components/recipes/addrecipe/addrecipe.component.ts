@@ -6,9 +6,10 @@ import {RecipeDataService} from '../../../services/recipe-data.service';
 import { AuthService } from '../../../services/authservice.service'
 
 @Component({
-  selector: 'app-addrecipe',
-  templateUrl: './addrecipe.component.html',
-  styleUrls: ['./addrecipe.component.scss']
+    selector: 'app-addrecipe',
+    templateUrl: './addrecipe.component.html',
+    styleUrls: ['./addrecipe.component.scss'],
+    standalone: false
 })
 export class AddrecipeComponent implements OnInit {
 

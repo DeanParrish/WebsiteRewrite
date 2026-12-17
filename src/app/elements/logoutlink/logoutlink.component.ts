@@ -3,9 +3,10 @@ import { DOCUMENT } from '@angular/common';
 import { AuthService } from 'src/app/services/authservice.service';
 
 @Component({
-  selector: 'app-logoutlink',
-  templateUrl: './logoutlink.component.html',
-  styleUrls: ['./logoutlink.component.css']
+    selector: 'app-logoutlink',
+    templateUrl: './logoutlink.component.html',
+    styleUrls: ['./logoutlink.component.css'],
+    standalone: false
 })
 export class LogoutlinkComponent implements OnInit {
 

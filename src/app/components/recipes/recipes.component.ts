@@ -10,9 +10,10 @@ import { EditrecipepopupComponent } from "./editrecipepopup/editrecipepopup.comp
 import { AuthService } from "../../services/authservice.service";
 
 @Component({
-  selector: "app-recipes",
-  templateUrl: "./recipes.component.html",
-  styleUrls: ["./recipes.component.scss"],
+    selector: "app-recipes",
+    templateUrl: "./recipes.component.html",
+    styleUrls: ["./recipes.component.scss"],
+    standalone: false
 })
 export class RecipesComponent implements OnInit, AfterViewInit {
   displayedColumns: string[] = ["name", "category", "actions"];

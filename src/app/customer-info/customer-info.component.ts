@@ -11,9 +11,10 @@ import { CustomerInfoDetailsComponent } from '../customer-info/customer-info-det
 import { AuthService } from '../services/authservice.service';
 
 @Component({
-  selector: 'app-customer-info',
-  templateUrl: './customer-info.component.html',
-  styleUrls: ['./customer-info.component.css']
+    selector: 'app-customer-info',
+    templateUrl: './customer-info.component.html',
+    styleUrls: ['./customer-info.component.css'],
+    standalone: false
 })
 export class CustomerInfoComponent implements OnInit {
   displayedColumns: string[] = ['firstName', 'lastName', 'phoneNumber1'];

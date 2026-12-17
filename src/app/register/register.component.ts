@@ -5,8 +5,9 @@ import { Router } from '@angular/router';
  
 import { UserService } from '../services/user-service.service';
 @Component({
-selector: 'app-register',
-templateUrl: './register.component.html'
+    selector: 'app-register',
+    templateUrl: './register.component.html',
+    standalone: false
 })
 export class RegisterComponent implements OnInit {
  

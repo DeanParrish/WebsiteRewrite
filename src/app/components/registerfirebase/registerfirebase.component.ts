@@ -9,9 +9,10 @@ const googleLogoURL =
 "https://raw.githubusercontent.com/fireflysemantics/logo/master/Google.svg";
 
 @Component({
-  selector: 'app-registerfirebase',
-  templateUrl: './registerfirebase.component.html',
-  styleUrls: ['./registerfirebase.component.css']
+    selector: 'app-registerfirebase',
+    templateUrl: './registerfirebase.component.html',
+    styleUrls: ['./registerfirebase.component.css'],
+    standalone: false
 })
 export class RegisterfirebaseComponent implements OnInit {
   errorMessage: string;

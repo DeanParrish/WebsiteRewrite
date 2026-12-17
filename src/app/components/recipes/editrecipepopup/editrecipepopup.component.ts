@@ -5,9 +5,10 @@ import { MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {RecipeDataService} from '../../../services/recipe-data.service';
 
 @Component({
-  selector: 'app-editrecipepopup',
-  templateUrl: './editrecipepopup.component.html',
-  styleUrls: ['./editrecipepopup.component.scss']
+    selector: 'app-editrecipepopup',
+    templateUrl: './editrecipepopup.component.html',
+    styleUrls: ['./editrecipepopup.component.scss'],
+    standalone: false
 })
 export class EditrecipepopupComponent implements OnInit {
 

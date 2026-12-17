@@ -6,8 +6,9 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from "@angular/forms
 import { AuthService } from "../services/authservice.service";
 
 @Component({
-  selector: "app-login",
-  templateUrl: "./login.component.html",
+    selector: "app-login",
+    templateUrl: "./login.component.html",
+    standalone: false
 })
 export class LoginComponent implements OnInit {
   loginForm: UntypedFormGroup;

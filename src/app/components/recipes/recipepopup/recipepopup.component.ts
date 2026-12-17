@@ -3,9 +3,10 @@ import { MAT_DIALOG_DATA} from '@angular/material/dialog';
 
 
 @Component({
-  selector: 'app-recipepopup',
-  templateUrl: './recipepopup.component.html',
-  styleUrls: ['./recipepopup.component.scss']
+    selector: 'app-recipepopup',
+    templateUrl: './recipepopup.component.html',
+    styleUrls: ['./recipepopup.component.scss'],
+    standalone: false
 })
 export class RecipepopupComponent implements OnInit {
 

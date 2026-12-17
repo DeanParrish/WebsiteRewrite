@@ -3,9 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 import { AuthService } from 'src/app/services/authservice.service';
 import { LoginfirebaseComponent } from './../../components/loginfirebase/loginfirebase.component';
 @Component({
-  selector: 'app-loginlink',
-  templateUrl: './loginlink.component.html',
-  styleUrls: ['./loginlink.component.css']
+    selector: 'app-loginlink',
+    templateUrl: './loginlink.component.html',
+    styleUrls: ['./loginlink.component.css'],
+    standalone: false
 })
 export class LoginlinkComponent implements OnInit {
 

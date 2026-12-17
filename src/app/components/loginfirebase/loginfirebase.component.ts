@@ -11,9 +11,10 @@ const googleLogoURL =
 "https://raw.githubusercontent.com/fireflysemantics/logo/master/Google.svg";
 
 @Component({
-  selector: 'app-loginfirebase',
-  templateUrl: './loginfirebase.component.html',
-  styleUrls: ['./loginfirebase.component.css']
+    selector: 'app-loginfirebase',
+    templateUrl: './loginfirebase.component.html',
+    styleUrls: ['./loginfirebase.component.css'],
+    standalone: false
 })
 export class LoginfirebaseComponent implements OnInit {
   errorMessage: string;

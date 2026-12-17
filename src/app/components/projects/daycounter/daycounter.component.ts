@@ -3,9 +3,10 @@ import { UntypedFormGroup, UntypedFormControl} from '@angular/forms';
 import { Title  } from "@angular/platform-browser";
 
 @Component({
-  selector: 'app-daycounter',
-  templateUrl: './daycounter.component.html',
-  styleUrls: ['./daycounter.component.css']
+    selector: 'app-daycounter',
+    templateUrl: './daycounter.component.html',
+    styleUrls: ['./daycounter.component.css'],
+    standalone: false
 })
 export class DaycounterComponent implements OnInit {
 

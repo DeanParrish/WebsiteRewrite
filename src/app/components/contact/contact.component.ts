@@ -4,9 +4,10 @@ import { Title  } from "@angular/platform-browser";
 import {NavbarComponent} from '../../elements/navbar/navbar.component'
 
 @Component({
-  selector: 'app-contact',
-  templateUrl: './contact.component.html',
-  styleUrls: ['./contact.component.css']
+    selector: 'app-contact',
+    templateUrl: './contact.component.html',
+    styleUrls: ['./contact.component.css'],
+    standalone: false
 })
 export class ContactComponent implements OnInit {
 

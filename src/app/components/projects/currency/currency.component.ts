@@ -6,9 +6,10 @@ import { Chart } from 'chart.js';
 import { Title  } from "@angular/platform-browser";
 
 @Component({
-  selector: 'app-currency',
-  templateUrl: './currency.component.html',
-  styleUrls: ['./currency.component.css']
+    selector: 'app-currency',
+    templateUrl: './currency.component.html',
+    styleUrls: ['./currency.component.css'],
+    standalone: false
 })
 export class CurrencyComponent implements OnInit  {
   private _urlLatest = "http://data.fixer.io/api/latest?access_key=7dc5f63c9c54c7d04bdfb33691a41f23";

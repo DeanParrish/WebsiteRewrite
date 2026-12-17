@@ -3,9 +3,10 @@ import { Title  } from "@angular/platform-browser";
 import {NavbarComponent} from '../../elements/navbar/navbar.component'
 
 @Component({
-  selector: 'app-projects',
-  templateUrl: './projects.component.html',
-  styleUrls: ['./projects.component.css']
+    selector: 'app-projects',
+    templateUrl: './projects.component.html',
+    styleUrls: ['./projects.component.css'],
+    standalone: false
 })
 export class ProjectsComponent {
 
