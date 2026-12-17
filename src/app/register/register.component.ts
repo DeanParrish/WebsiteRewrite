@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 //import { ToastrService } from 'ngx-toastr';
  
@@ -11,12 +11,12 @@ templateUrl: './register.component.html'
 export class RegisterComponent implements OnInit {
  
 constructor(
-private formBuilder: FormBuilder,
+private formBuilder: UntypedFormBuilder,
 private router: Router,
 private userService: UserService,
 //private toastr: ToastrService
 ) { }
-registerForm: FormGroup;
+registerForm: UntypedFormGroup;
 loading = false;
 submitted = false;
  

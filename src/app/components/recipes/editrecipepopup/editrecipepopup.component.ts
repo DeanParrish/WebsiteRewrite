@@ -1,5 +1,5 @@
 import { Component, OnInit,Inject } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 
 import {RecipeDataService} from '../../../services/recipe-data.service';
@@ -13,7 +13,7 @@ export class EditrecipepopupComponent implements OnInit {
 
   name: string;
   category: string;
-  recipeForm: FormGroup;
+  recipeForm: UntypedFormGroup;
   ingredients: any = [{
     ingredientNumber: 0,
     ingredientName: ''
@@ -35,16 +35,16 @@ export class EditrecipepopupComponent implements OnInit {
       this.name = this.data.name;
     }
 
-    this.recipeForm = new FormGroup({
-      name: new FormControl(this.name, [
+    this.recipeForm = new UntypedFormGroup({
+      name: new UntypedFormControl(this.name, [
         Validators.required
       ]),
-      category: new FormControl(this.category, [
+      category: new UntypedFormControl(this.category, [
         Validators.required
       ]),
-      link: new FormControl(),
-      isPrivate: new FormControl(),
-      description: new FormControl()
+      link: new UntypedFormControl(),
+      isPrivate: new UntypedFormControl(),
+      description: new UntypedFormControl()
     });
 
     this.recipeForm.patchValue({isPrivate: this.data.isPrivate, description: this.data.description})

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Form, FormControl, FormGroup, Validators, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { Form, UntypedFormControl, UntypedFormGroup, Validators, ValidationErrors, ValidatorFn } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -20,10 +20,10 @@ export class RegisterfirebaseComponent implements OnInit {
   registerEmailClicked: boolean;
   constructor(private authService: AuthService, private matIconRegistry: MatIconRegistry, private domSanitizer: DomSanitizer, private dialog: MatDialog) { 
     this.matIconRegistry.addSvgIcon("imgGoogle", this.domSanitizer.bypassSecurityTrustResourceUrl(googleLogoURL));
-    this.registerForm = new FormGroup({
-      email: new FormControl(),
-      password: new FormControl('', [Validators.required, Validators.minLength(10)]),
-      passwordConfirm: new FormControl('', [Validators.required, Validators.minLength(10)])
+    this.registerForm = new UntypedFormGroup({
+      email: new UntypedFormControl(),
+      password: new UntypedFormControl('', [Validators.required, Validators.minLength(10)]),
+      passwordConfirm: new UntypedFormControl('', [Validators.required, Validators.minLength(10)])
     }, {validators: this.passwordErrorValidator});
   }
 
@@ -34,7 +34,7 @@ export class RegisterfirebaseComponent implements OnInit {
     this.registerEmailClicked = true;
   }
 
-  passwordErrorValidator: ValidatorFn = (control: FormGroup): ValidationErrors | null => {
+  passwordErrorValidator: ValidatorFn = (control: UntypedFormGroup): ValidationErrors | null => {
     const password = control.get('password');
     const repeatPassword = control.get('passwordConfirm');
     return password.value != repeatPassword.value ? { 'passwordError': true } : null;

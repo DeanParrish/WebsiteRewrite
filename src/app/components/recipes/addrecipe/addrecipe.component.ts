@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl, Validators } from '@angular/forms';
 import {RecipeDataService} from '../../../services/recipe-data.service';
 
 import { AuthService } from '../../../services/authservice.service'
@@ -14,7 +14,7 @@ export class AddrecipeComponent implements OnInit {
 
   name: string;
   category: string;
-  recipeForm: FormGroup;
+  recipeForm: UntypedFormGroup;
   ingredients: any = [{
     ingredientNumber: 0,
     ingredientName: ''
@@ -31,16 +31,16 @@ export class AddrecipeComponent implements OnInit {
 
   ngOnInit() {
     this.userID = this.auth.getCurrentUID()
-    this.recipeForm = new FormGroup({
-      name: new FormControl(this.name, [
+    this.recipeForm = new UntypedFormGroup({
+      name: new UntypedFormControl(this.name, [
         Validators.required
       ]),
-      category: new FormControl(this.category, [
+      category: new UntypedFormControl(this.category, [
         Validators.required
       ]),
-      link: new FormControl(),
-      isPrivate: new FormControl(),
-      description: new FormControl()
+      link: new UntypedFormControl(),
+      isPrivate: new UntypedFormControl(),
+      description: new UntypedFormControl()
     });
   }
 

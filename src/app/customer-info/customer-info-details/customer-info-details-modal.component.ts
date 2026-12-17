@@ -1,6 +1,6 @@
 import { Component, OnInit, EventEmitter, Output, Inject} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
-import { Validators, FormGroup, FormControl} from '@angular/forms';
+import { Validators, UntypedFormGroup, UntypedFormControl} from '@angular/forms';
 //import { CustomerService } from '../../services/customer.services';
 import { CustomerDataService } from '../../services/customer-data.service';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
@@ -13,7 +13,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 })
 export class CustomerInfoDetailsComponent implements OnInit {
 
-  personForm: FormGroup;
+  personForm: UntypedFormGroup;
   person: any;
   statesArray = ['Alabama','Alaska','American Samoa','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Federated States of Micronesia','Florida','Georgia','Guam','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Marshall Islands','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Northern Mariana Islands','Ohio','Oklahoma','Oregon','Palau','Pennsylvania','Puerto Rico','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virgin Island','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 
@@ -26,17 +26,17 @@ export class CustomerInfoDetailsComponent implements OnInit {
   ngOnInit() {
     this.person = this.modalData.person;
 
-    this.personForm = new FormGroup({
-      firstName: new FormControl(),
-      lastName: new FormControl(),
-      phone1: new FormControl(),
-      phone2: new FormControl(),
-      phone3: new FormControl(),
-      address: new FormControl(),
-      city: new FormControl(),
-      state: new FormControl(),
-      zip: new FormControl(),
-      comments: new FormControl()
+    this.personForm = new UntypedFormGroup({
+      firstName: new UntypedFormControl(),
+      lastName: new UntypedFormControl(),
+      phone1: new UntypedFormControl(),
+      phone2: new UntypedFormControl(),
+      phone3: new UntypedFormControl(),
+      address: new UntypedFormControl(),
+      city: new UntypedFormControl(),
+      state: new UntypedFormControl(),
+      zip: new UntypedFormControl(),
+      comments: new UntypedFormControl()
       })
       
       //set values

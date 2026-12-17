@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Form, FormControl, FormGroup } from '@angular/forms';
+import { Form, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { AuthService } from '../../services/authservice.service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconRegistry } from '@angular/material/icon';
@@ -25,9 +25,9 @@ export class LoginfirebaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.registerForm = new FormGroup({
-      email: new FormControl(),
-      password: new FormControl()
+    this.registerForm = new UntypedFormGroup({
+      email: new UntypedFormControl(),
+      password: new UntypedFormControl()
     });
   }
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormControl} from '@angular/forms';
+import { UntypedFormGroup, UntypedFormControl} from '@angular/forms';
 import { Title  } from "@angular/platform-browser";
 
 @Component({
@@ -9,7 +9,7 @@ import { Title  } from "@angular/platform-browser";
 })
 export class DaycounterComponent implements OnInit {
 
-  dateCounterForm: FormGroup;
+  dateCounterForm: UntypedFormGroup;
   returnText: string;
   comparisonType: string;
   constructor(private titleService: Title) { 
@@ -17,9 +17,9 @@ export class DaycounterComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.dateCounterForm = new FormGroup({
-      enterDate: new FormControl(),
-      endDate: new FormControl(),
+    this.dateCounterForm = new UntypedFormGroup({
+      enterDate: new UntypedFormControl(),
+      endDate: new UntypedFormControl(),
       })
 
       this.comparisonType = "endOfYear";
