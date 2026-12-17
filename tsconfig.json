@@ -11,11 +11,8 @@
     "experimentalDecorators": true,
     "target": "ES2022",
     "resolveJsonModule": true,
-    "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "typeRoots": [
-      "node_modules/@types"
-    ],
+    "typeRoots": ["node_modules/@types"],
     "useDefineForClassFields": false,
     "strict": false
   }

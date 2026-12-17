@@ -1,4 +1,4 @@
-@import "src/app/styles/_breakpoint.scss";
+@use "src/app/styles/breakpoint" as *;
 
 .form{
     background-color: white;

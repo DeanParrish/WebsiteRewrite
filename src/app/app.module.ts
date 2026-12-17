@@ -120,8 +120,6 @@ export const appRoutes: Routes = [
         LoginfirebaseComponent,
     ],
     imports: [
-        provideFirebaseApp(() => initializeApp(env.firebase)),
-        provideAuth(() => getAuth()),
         BrowserModule,
         BrowserAnimationsModule,
         SharedModule,
@@ -131,6 +129,8 @@ export const appRoutes: Routes = [
         // })
     ],
     providers: [
+        provideFirebaseApp(() => initializeApp(env.firebase)),
+        provideAuth(() => getAuth()),
         CustomerDataService,
         NavbarComponent,
         UserService,

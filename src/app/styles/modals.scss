@@ -1,4 +1,4 @@
-@import './_variables';
+@use 'variables' as *;
 
 .alert-modal {
   min-width: 300px;

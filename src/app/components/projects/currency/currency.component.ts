@@ -9,7 +9,7 @@ import {
 import { HttpClient } from "@angular/common/http";
 import { CurrencyResult } from "./CurrencyList";
 import { MatTableDataSource } from "@angular/material/table";
-import { Chart } from "chart.js";
+import Chart from "chart.js/auto";
 import { Title } from "@angular/platform-browser";
 
 @Component({
@@ -27,7 +27,7 @@ export class CurrencyComponent implements OnInit {
   private _currencyParams = "?access_key=7dc5f63c9c54c7d04bdfb33691a41f23";
   source: any;
   currencyList: any;
-  @ViewChild("testChart", { static: false }) private chartRef;
+  @ViewChild("testChart", { static: true }) private chartRef;
   currencyObjectList = [];
   historicalRateArray = [];
   historicalDateArray = [];
@@ -271,20 +271,18 @@ export class CurrencyComponent implements OnInit {
         ],
       },
       options: {
-        legend: {
-          display: false,
+        plugins: {
+          legend: {
+            display: false,
+          },
         },
         scales: {
-          xAxes: [
-            {
-              display: true,
-            },
-          ],
-          yAxes: [
-            {
-              display: true,
-            },
-          ],
+          x: {
+            display: true,
+          },
+          y: {
+            display: true,
+          },
         },
       },
     });
