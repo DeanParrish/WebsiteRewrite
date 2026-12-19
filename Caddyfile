@@ -1,0 +1,37 @@
+# Serves the built Angular app. Plain HTTP on :80: HTTPS is handled by the
+# backend stack's Caddy on the server (or not needed for local testing).
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	encode zstd gzip
+
+	# API calls go to the PortfolioSiteBackend API container. On the server the
+	# backend's Caddy already routes /api/* before traffic reaches this
+	# container; this rule is what makes local testing work.
+	handle /api/* {
+		reverse_proxy {$API_UPSTREAM:api:3000}
+	}
+
+	# Currency project: fixer.io only offers plain HTTP on the free plan, so it
+	# is proxied here to avoid mixed-content errors.
+	handle_path /currencydata/* {
+		reverse_proxy http://data.fixer.io {
+			header_up Host data.fixer.io
+		}
+	}
+
+	# Angular routes: serve the file if it exists, otherwise index.html.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

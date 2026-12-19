@@ -1,7 +1,9 @@
 // Dev-server proxy for `yarn startdev` (ng serve).
-// Forwards /api to the backend; defaults to PortfolioSiteBackend running in
-// Docker on this machine (host port 2001). Override with BACKEND_URL.
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:2001';
+// Forwards /api to the backend. The default is the PortfolioSiteBackend stack
+// running locally with DOMAIN=localhost, where its Caddy serves the API on
+// https://localhost (with a self-signed certificate, hence secure: false).
+// Override with BACKEND_URL.
+const backendUrl = process.env.BACKEND_URL || 'https://localhost';
 
 module.exports = {
   '/api': {

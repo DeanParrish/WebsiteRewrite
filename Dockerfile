@@ -6,13 +6,11 @@ RUN yarn
 RUN yarn run buildprod
 
 
-# Stage 1: serve app with nginx server
-FROM nginx:latest
-COPY --from=build /app/dist/my-test-angular-app  /usr/share/nginx/html
-# nginx renders /etc/nginx/templates/*.template into conf.d at startup,
-# substituting environment variables such as BACKEND_URL.
-COPY nginxTrue.conf /etc/nginx/templates/default.conf.template
-# Where nginx forwards /api/ requests. The default matches the server's
-# docker-compose.yml; override it for local testing.
-ENV BACKEND_URL=http://backend-app:3000
-EXPOSE 80 443 3000 27017
+# Stage 1: serve the app with Caddy
+FROM caddy:2.10
+COPY --from=build /app/dist/my-test-angular-app /srv
+COPY Caddyfile /etc/caddy/Caddyfile
+# Where /api/* is forwarded. Matches the API service in PortfolioSiteBackend's
+# docker-compose.yml; override it with the API_UPSTREAM environment variable.
+ENV API_UPSTREAM=api:3000
+EXPOSE 80
