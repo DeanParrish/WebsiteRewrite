@@ -1,26 +1,27 @@
-version: "3.4"
+# Local testing: build this repo's frontend and run it next to the
+# PortfolioSiteBackend stack that is already running in Docker on this machine.
+#
+#   1. In PortfolioSiteBackend: docker compose up -d
+#   2. Here:                    docker compose up --build
+#   3. Open http://localhost:5080
+#
+# The frontend joins the backend's Docker network and sends /api/* straight to
+# the API container. Settings can go in a .env file next to this one.
 services:
-       front-end-app:
-        container_name: frontend
-        image: frontend-test
-        restart: always
-        ports:
-          - "5080:80"
-          - "5443:443"
-        links:
-          - backend-app
-       backend-app:
-           container_name: back-end
-           image: ghcr.io/deanparrish/portfoliositebackend:master   
-           restart: always
-           links:
-             - mongo
-       mongo:
-             container_name: mongo
-             image: mongo
-             restart: always
-             volumes:
-               - mongodata:/data/db
-volumes:
-    mongodata:
-      external: true              
+  frontend-local:
+    container_name: frontend-local
+    build: .
+    image: frontend-local
+    ports:
+      - "${FRONTEND_PORT:-5080}:80"
+    environment:
+      API_UPSTREAM: ${API_UPSTREAM:-api:3000}
+    networks:
+      - backend
+
+networks:
+  backend:
+    # PortfolioSiteBackend's compose file is named "portfolio", so Docker
+    # calls its network portfolio_default. Check with: docker network ls
+    name: ${BACKEND_NETWORK:-portfolio_default}
+    external: true
