@@ -12,8 +12,12 @@ no CORS issues and no code changes between local and server.
 
 ### Prerequisites
 
-1. `src/auth_config.json` exists (it is gitignored; copy it from the server or
-   from the `AUTHCONFIG` secret). The build fails without it.
+1. `src/auth_config.json` exists. It is gitignored and the build fails
+   without it. Copy `src/auth_config.example.json` to `src/auth_config.json`
+   and fill in `firebase` with your Firebase project's web app config
+   (Firebase console > Project settings > General > Your apps > SDK setup and
+   configuration > Config). `domain` and `clientId` are leftovers from Auth0
+   and can stay empty. CI creates the same file from the `AUTHCONFIG` secret.
 2. The PortfolioSiteBackend stack is running: `docker compose up -d` in that
    repo, with `DOMAIN=localhost` in its `.env` for local use.
 
