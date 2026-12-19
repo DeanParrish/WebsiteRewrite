@@ -20,13 +20,17 @@ no CORS issues and no code changes between local and server.
 ### Option A: production-like build in Docker (recommended before deploying)
 
 ```bash
-docker compose -f docker-compose.local.yml up --build    # or: yarn local
+docker compose up --build    # or: yarn local
 ```
 
 Open http://localhost:5080. This builds the same image as CI (Angular
 production build served by Caddy). The container joins the backend's Docker
 network (`portfolio_default`) and sends `/api/*` to `api:3000`.
-Stop it with `docker compose -f docker-compose.local.yml down` (or `yarn local:down`).
+Stop it with `docker compose down` (or `yarn local:down`).
+
+If it fails with `network portfolio_default declared as external, but could
+not be found`, the backend stack isn't running yet (or it uses a different
+network name: find it with `docker network ls` and set `BACKEND_NETWORK`).
 
 ### Option B: live-reload dev server
 
@@ -39,13 +43,13 @@ at `https://localhost` (see `proxy.config.js`).
 
 ### Settings
 
-Put these in a `.env` file next to `docker-compose.local.yml`, or export them:
+Put these in a `.env` file next to `docker-compose.yml`, or export them:
 
 | Variable          | Default             | Used by                                   |
 | ----------------- | ------------------- | ----------------------------------------- |
 | `API_UPSTREAM`    | `api:3000`          | the image's Caddy: where `/api/*` goes    |
-| `BACKEND_NETWORK` | `portfolio_default` | `docker-compose.local.yml`                |
-| `FRONTEND_PORT`   | `5080`              | `docker-compose.local.yml`                |
+| `BACKEND_NETWORK` | `portfolio_default` | `docker-compose.yml`                |
+| `FRONTEND_PORT`   | `5080`              | `docker-compose.yml`                |
 | `BACKEND_URL`     | `https://localhost` | `yarn startdev` (`proxy.config.js`)       |
 
 ## Development server
