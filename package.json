@@ -4,7 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "startdev": "ng serve  --proxy-config proxy.config.json",
+    "startdev": "ng serve --proxy-config proxy.config.js",
+    "local": "docker compose -f docker-compose.local.yml up --build",
+    "local:down": "docker compose -f docker-compose.local.yml down",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",

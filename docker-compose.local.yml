@@ -1,0 +1,21 @@
+# Local testing: build this repo's frontend and point it at a backend that is
+# already running in Docker on this machine (PortfolioSiteBackend's
+# docker-compose.yml publishes it on host port 2001).
+#
+#   docker compose -f docker-compose.local.yml up --build
+#   open http://localhost:5080
+#
+# Override the backend with BACKEND_URL, e.g. in a .env file next to this one.
+services:
+  frontend-local:
+    container_name: frontend-local
+    build: .
+    image: frontend-local
+    ports:
+      - "${FRONTEND_PORT:-5080}:80"
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:2001}
+    extra_hosts:
+      # Lets the container reach ports published on the host (needed on Linux;
+      # Docker Desktop on Mac/Windows provides this name already).
+      - "host.docker.internal:host-gateway"
